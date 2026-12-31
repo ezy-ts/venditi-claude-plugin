@@ -1,6 +1,6 @@
 ---
 name: build-venditi-adapter
-description: "Build, extend or repair a custom adapter: the HTTP service a company hosts so that Venditi.AI agents can use its own system (ERP, billing, orders, memberships, product catalog). Works in the project's own language and framework, one tool family at a time (sales, collections, fulfillment, membership, plus notices), with the published JSON Schemas and a checker that calls the running adapter. Use when the user wants to connect their own system to Venditi, add an operation to an adapter, or fix a failed connection test or a response that does not match the spec. Not for systems Venditi already connects to, such as Shopify or WooCommerce, for the web chat (install-web-chat), for loans with instalments, or for calling Venditi's own API in general."
+description: "Build, extend or repair a custom adapter: the HTTP service a company hosts so that Venditi.AI agents can use its own system (ERP, billing, orders, memberships, product catalog). Works in the project's own language and framework, one tool family at a time (sales, collections, fulfillment, membership, plus notices), with the published JSON Schemas and tests that call the running adapter. Use when the user wants to connect their own system to Venditi, add an operation to an adapter, or fix a failed connection test or a response that does not match the spec. Not for systems Venditi already connects to, such as Shopify or WooCommerce, for the web chat (install-web-chat), for loans with instalments, or for calling Venditi's own API in general."
 ---
 
 > **Venditi tools in Claude:** if a tool named here is not listed, run it with `portal_read` (reads) or `portal_write` (changes), passing `tool` and `args`. `portal_describe` shows its arguments.
@@ -11,7 +11,7 @@ A custom adapter is a small HTTP service in front of the user's system. Venditi 
 
 ## Hard rules
 
-- **Never ask for the token in the chat, print it or write it into code.** The adapter and the checker read it from an environment variable.
+- **Never ask for the token in the chat, print it or write it into code.** The adapter and its tests read it where the project keeps its other secrets.
 - **Never invent business data or rules.** If the system has no payment link, delivery estimate or cancellation, do not declare that operation. The agent then does not offer it.
 - **Never test writes on real customers' records.** Use a test system, or records the user names as test data.
 - **Do not deploy, or change the user's production data or database structure, unless they ask.**
@@ -55,28 +55,21 @@ Extend an existing service when there is one. Do not start a second one beside i
 3. Map every field from the user's system on purpose. Build the answer field by field. Never return a database row or an object from another API as it is.
 4. Limit every lookup to the customer in the request. Another customer's order or invoice gets the same answer as one that does not exist.
 5. Add the operations to `describe` when they work, not before.
-6. Run the checker. Fix, and run it again.
+6. Write and run its checks (step 4). Fix, and run them again.
 7. Then add optional operations one by one, each with a check. Finish this family before you start another.
 
 ## 4. Check it
 
-`scripts/check_adapter.py` in this skill needs only Python 3.9 or later. Start the adapter, then:
+Write the checks in [references/checks.md](references/checks.md) as tests in the project's own test suite, with its test tools and a JSON Schema library for its language. Copy the schemas you use from `references/schemas/` into the project's test folder, unchanged. Run the tests against the running adapter on this computer, or against a test system, never against production.
 
-```bash
-python3 <skill>/scripts/check_adapter.py --print-fixtures > venditi-fixtures.json
-python3 <skill>/scripts/check_adapter.py --url http://localhost:8080 --family collections --fixtures venditi-fixtures.json
-```
+**Reads first.** Keep the checks that write in a separate group that does not run by default. Before running it, tell the user which operations will run on which records, and wait for their yes.
 
-The token must be in the environment variable `VENDITI_ADAPTER_TOKEN`. If it is missing, ask the user to set it in their terminal, not to send it to you.
-
-**By default the checker calls no operation that writes, and says so.** `--allow-writes` changes that. Before using it, tell the user which operations will run on which records, and wait for their yes. See [references/checker.md](references/checker.md).
-
-- Run it after every change and before you say the work is done.
-- `FAIL` must be fixed. Explain each `WARN`. `SKIP` means not checked: add the test data, or tell the user it was not checked.
-- Fix the adapter, never the bundled schemas or the checker.
+- Run the checks after every change and before you say the work is done.
+- Fix the adapter. Never loosen a schema or a check to make it pass.
+- Say which checks you did not run and why, for example because a test record is missing.
 - If the same check still fails after three attempts, stop and show the user the message and what you tried.
 
-Also write tests in the project's own test suite for what the checker cannot see: that a write really changed the system once, and that the amounts match it.
+Also test what these checks cannot see: that a write really changed the system once, and that the amounts match it.
 
 ## 5. Connect it
 
@@ -89,10 +82,10 @@ The user does this in the portal, so the token never passes through the chat:
 
 If Venditi is connected here, `ai_external_connection_current` (read-only) shows the result: `active`, `pending_test`, `error`, `credentials_invalid` or `not_configured`, with the operations declared and the time of the last test. It cannot create, change or test the connection. If the tool is missing, ask the user what the portal shows.
 
-The connection test proves less than the checker. It sends empty requests and mostly looks for operations that are missing. An `active` connection can still give answers that Venditi rejects later.
+The connection test proves less than your checks. It sends empty requests and mostly looks for operations that are missing. An `active` connection can still give answers that Venditi rejects later.
 
 ## 6. Report
 
-Say which operations work, what the checker passed, failed, warned about and skipped, whether writes were tested and on what, and what the user must still do. Do not call it finished with skipped checks that matter. Before production, suggest that the user asks Venditi to run its own conformance suite.
+Say which operations work, which checks passed, failed or did not run, whether writes were tested and on what, and what the user must still do. Do not call it finished with skipped checks that matter. Before production, suggest that the user asks Venditi to run its own conformance suite.
 
 Answer in the user's language.
