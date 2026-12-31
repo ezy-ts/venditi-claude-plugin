@@ -1,0 +1,27 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/collections/payment-link-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "amount",
+    "currency",
+    "customer_id",
+    "invoice_id"
+  ],
+  "title": "PaymentLinkRequest",
+  "type": "object"
+}

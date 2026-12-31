@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "SearchHint": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "unknown_attribute",
+            "filters_unsupported",
+            "invalid_filter"
+          ],
+          "type": "string"
+        },
+        "known_attributes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/search-products-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "exact_match": {
+      "type": "boolean"
+    },
+    "hint": {
+      "$ref": "#/$defs/SearchHint"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "message": {
+      "type": "string"
+    },
+    "outcome": {
+      "description": "machine-readable reason when success is false; empty string on success",
+      "enum": [
+        "",
+        "needs_identity",
+        "cart_empty",
+        "item_not_found",
+        "out_of_stock",
+        "price_unavailable",
+        "price_below_minimum",
+        "not_eligible",
+        "not_confirmed",
+        "slot_unavailable",
+        "appointment_not_found",
+        "not_authorized",
+        "handoff_required",
+        "backend_error",
+        "catalog_disabled",
+        "not_implemented"
+      ],
+      "type": "string"
+    },
+    "success": {
+      "description": "true when the operation completed as intended; check this before reading any other field",
+      "type": "boolean"
+    },
+    "total_count": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "items",
+    "success"
+  ],
+  "title": "SearchProductsResponse",
+  "type": "object"
+}

@@ -1,0 +1,23 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/delivery-change-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "change_ref": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "applied",
+        "requested"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "change_ref",
+    "status"
+  ],
+  "title": "DeliveryChangeResponse",
+  "type": "object"
+}

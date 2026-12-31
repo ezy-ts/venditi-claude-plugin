@@ -1,0 +1,468 @@
+{
+  "$defs": {
+    "CartCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "enum": [
+            "none",
+            "append",
+            "storefront",
+            "replace"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "type": "object"
+    },
+    "ChangeCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "delivery_date": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "address",
+        "delivery_date"
+      ],
+      "type": "object"
+    },
+    "CheckoutCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "description": "discriminator for a COMPLETED checkout; v1 adapters return \"internal_order\" and set internal_order.document_number",
+          "enum": [
+            "order",
+            "checkout_link",
+            "internal_order",
+            "appointment",
+            "preview"
+          ],
+          "type": "string"
+        },
+        "manual_status": {
+          "type": "boolean"
+        },
+        "returns": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "returns"
+      ],
+      "type": "object"
+    },
+    "Declaration": {
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "items": {
+            "$ref": "#/$defs/Kind"
+          },
+          "type": "array"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kinds",
+        "version"
+      ],
+      "type": "object"
+    },
+    "DescribeCatalog": {
+      "additionalProperties": false,
+      "properties": {
+        "incremental": {
+          "type": "boolean"
+        },
+        "sync": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "incremental",
+        "sync"
+      ],
+      "type": "object"
+    },
+    "DescribeCollections": {
+      "additionalProperties": false,
+      "properties": {
+        "documents": {
+          "$ref": "#/$defs/DocumentCapability"
+        },
+        "operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "payment": {
+          "$ref": "#/$defs/PaymentCapability"
+        },
+        "reminders": {
+          "$ref": "#/$defs/RemindersCapability"
+        },
+        "system_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "timezone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "operations",
+        "payment",
+        "reminders",
+        "system_operations"
+      ],
+      "type": "object"
+    },
+    "DescribeFulfillment": {
+      "additionalProperties": false,
+      "properties": {
+        "cancel": {
+          "type": "string"
+        },
+        "changes": {
+          "$ref": "#/$defs/ChangeCapability"
+        },
+        "eta": {
+          "type": "string"
+        },
+        "operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "returns": {
+          "type": "string"
+        },
+        "system_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "tracking": {
+          "$ref": "#/$defs/TrackingCapability"
+        }
+      },
+      "required": [
+        "cancel",
+        "changes",
+        "eta",
+        "operations",
+        "returns",
+        "system_operations",
+        "tracking"
+      ],
+      "type": "object"
+    },
+    "DescribeMembership": {
+      "additionalProperties": false,
+      "properties": {
+        "operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "verification_factors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "operations",
+        "verification_factors"
+      ],
+      "type": "object"
+    },
+    "DocumentCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "invoice_pdf": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "invoice_pdf"
+      ],
+      "type": "object"
+    },
+    "InventoryCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "modes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "settings_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "modes",
+        "settings_path"
+      ],
+      "type": "object"
+    },
+    "Kind": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "type": "string"
+        },
+        "anchor_type": {
+          "enum": [
+            "date"
+          ],
+          "type": "string"
+        },
+        "default_offsets_days": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "mode": {
+          "enum": [
+            "scheduled",
+            "event"
+          ],
+          "type": "string"
+        },
+        "recheck": {
+          "type": "boolean"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/Variable"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "PaymentCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "confirms_payment": {
+          "type": "boolean"
+        },
+        "kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "partial_allowed": {
+          "type": "boolean"
+        },
+        "records_receipts": {
+          "type": "boolean"
+        },
+        "settles_invoice": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "confirms_payment",
+        "kinds",
+        "partial_allowed",
+        "settles_invoice"
+      ],
+      "type": "object"
+    },
+    "PricingCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "requires_identity": {
+          "type": "boolean"
+        },
+        "supports_reference_price": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requires_identity",
+        "supports_reference_price"
+      ],
+      "type": "object"
+    },
+    "RemindersCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "contact_sources": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "due_scan": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "due_scan"
+      ],
+      "type": "object"
+    },
+    "TrackingCapability": {
+      "additionalProperties": false,
+      "properties": {
+        "carrier": {
+          "type": "boolean"
+        },
+        "carrier_delivery_status": {
+          "type": "boolean"
+        },
+        "tracking_url": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "carrier",
+        "carrier_delivery_status",
+        "tracking_url"
+      ],
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "date",
+            "url",
+            "number"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/describe-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter_version": {
+      "type": "string"
+    },
+    "cart": {
+      "$ref": "#/$defs/CartCapability"
+    },
+    "catalog": {
+      "$ref": "#/$defs/DescribeCatalog"
+    },
+    "checkout": {
+      "$ref": "#/$defs/CheckoutCapability"
+    },
+    "collections": {
+      "$ref": "#/$defs/DescribeCollections"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "fulfillment": {
+      "$ref": "#/$defs/DescribeFulfillment"
+    },
+    "identity_levels": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "inventory": {
+      "$ref": "#/$defs/InventoryCapability"
+    },
+    "membership": {
+      "$ref": "#/$defs/DescribeMembership"
+    },
+    "notices": {
+      "$ref": "#/$defs/Declaration"
+    },
+    "operations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pricing": {
+      "$ref": "#/$defs/PricingCapability"
+    },
+    "quotes": {
+      "type": "boolean"
+    },
+    "supports_attributes": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "cart",
+    "catalog",
+    "checkout",
+    "operations",
+    "pricing",
+    "quotes",
+    "supports_attributes"
+  ],
+  "title": "DescribeResponse",
+  "type": "object"
+}

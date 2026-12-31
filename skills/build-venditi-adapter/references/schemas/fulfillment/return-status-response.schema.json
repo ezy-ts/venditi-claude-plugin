@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "FulfillmentReturnState": {
+      "additionalProperties": false,
+      "properties": {
+        "return_ref": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "requested",
+            "approved",
+            "declined",
+            "received",
+            "closed",
+            "cancelled"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "return_ref",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/return-status-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "returns": {
+      "items": {
+        "$ref": "#/$defs/FulfillmentReturnState"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "returns"
+  ],
+  "title": "ReturnStatusResponse",
+  "type": "object"
+}

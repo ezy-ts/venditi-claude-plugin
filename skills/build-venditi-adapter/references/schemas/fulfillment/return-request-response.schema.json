@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "FulfillmentReturn": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "customer_id": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ReturnItem"
+          },
+          "type": "array"
+        },
+        "number": {
+          "type": "string"
+        },
+        "order": {
+          "$ref": "#/$defs/OrderRef"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "return_ref": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "requested",
+            "approved",
+            "declined",
+            "received",
+            "closed",
+            "cancelled"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "customer_id",
+        "items",
+        "order",
+        "return_ref",
+        "status"
+      ],
+      "type": "object"
+    },
+    "OrderRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "number"
+      ],
+      "type": "object"
+    },
+    "ReturnItem": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "item_ref": {
+          "type": "string"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        }
+      },
+      "required": [
+        "item_ref",
+        "quantity"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/return-request-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "return": {
+      "$ref": "#/$defs/FulfillmentReturn"
+    }
+  },
+  "required": [
+    "return"
+  ],
+  "title": "ReturnRequestResponse",
+  "type": "object"
+}

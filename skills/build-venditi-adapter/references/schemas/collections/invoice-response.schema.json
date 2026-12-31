@@ -1,0 +1,118 @@
+{
+  "$defs": {
+    "AppliedPayment": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "date"
+      ],
+      "type": "object"
+    },
+    "InvoiceDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "balance": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "customer_id": {
+          "type": "string"
+        },
+        "due_date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/InvoiceLine"
+          },
+          "type": "array"
+        },
+        "number": {
+          "type": "string"
+        },
+        "payments": {
+          "items": {
+            "$ref": "#/$defs/AppliedPayment"
+          },
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "partially_paid",
+            "paid",
+            "void"
+          ],
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "balance",
+        "currency",
+        "customer_id",
+        "id",
+        "issue_date",
+        "number",
+        "state",
+        "total"
+      ],
+      "type": "object"
+    },
+    "InvoiceLine": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "description",
+        "quantity",
+        "total"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/invoice-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "invoice": {
+      "$ref": "#/$defs/InvoiceDetail"
+    }
+  },
+  "required": [
+    "invoice"
+  ],
+  "title": "InvoiceResponse",
+  "type": "object"
+}

@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "ReceiptAllocation": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "invoice_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "invoice_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/receipt-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allocated": {
+      "items": {
+        "$ref": "#/$defs/ReceiptAllocation"
+      },
+      "type": "array"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "on_account": {
+      "type": "number"
+    },
+    "receipt_id": {
+      "type": "string"
+    },
+    "receipt_number": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "posted",
+        "pending"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "allocated",
+    "amount",
+    "currency",
+    "receipt_id",
+    "reference",
+    "state"
+  ],
+  "title": "ReceiptResponse",
+  "type": "object"
+}

@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "LineETA": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "expected_date": {
+          "type": "string"
+        },
+        "line_id": {
+          "type": "string"
+        },
+        "open": {
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "in_stock",
+            "backordered",
+            "unknown"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "line_id",
+        "open",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/backorder-eta-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/LineETA"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "lines"
+  ],
+  "title": "BackorderETAResponse",
+  "type": "object"
+}

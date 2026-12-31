@@ -1,0 +1,15 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/get-product-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "product_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_id"
+  ],
+  "title": "GetProductRequest",
+  "type": "object"
+}

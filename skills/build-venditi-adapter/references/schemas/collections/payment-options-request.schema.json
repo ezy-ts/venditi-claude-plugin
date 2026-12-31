@@ -1,0 +1,18 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/collections/payment-options-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_id"
+  ],
+  "title": "PaymentOptionsRequest",
+  "type": "object"
+}

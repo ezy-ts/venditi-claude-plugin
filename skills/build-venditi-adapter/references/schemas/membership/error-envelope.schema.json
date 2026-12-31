@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "FieldError": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "message"
+      ],
+      "type": "object"
+    },
+    "MembershipErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "needs_identity",
+            "not_confirmed",
+            "not_authorized",
+            "not_implemented",
+            "backend_error",
+            "handoff_required",
+            "member_not_found",
+            "verification_failed",
+            "verification_locked",
+            "invalid_answers",
+            "onboarding_incomplete",
+            "terms_mismatch",
+            "already_onboarded",
+            "member_limit_reached",
+            "member_not_eligible",
+            "action_ambiguous",
+            "holder_not_removable",
+            "already_removed"
+          ],
+          "type": "string"
+        },
+        "field_errors": {
+          "items": {
+            "$ref": "#/$defs/FieldError"
+          },
+          "type": "array"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/error-envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "$ref": "#/$defs/MembershipErrorBody"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "MembershipErrorEnvelope",
+  "type": "object"
+}

@@ -1,0 +1,23 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/catalog-listing-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "next_cursor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "next_cursor"
+  ],
+  "title": "CatalogListingResponse",
+  "type": "object"
+}

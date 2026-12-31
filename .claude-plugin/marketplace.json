@@ -1,0 +1,17 @@
+{
+  "name": "venditi",
+  "owner": {
+    "name": "EZY Technology Solutions",
+    "email": "support@venditi.ai"
+  },
+  "metadata": {
+    "description": "The Venditi.AI plugin for Claude."
+  },
+  "plugins": [
+    {
+      "name": "venditi",
+      "source": "./",
+      "description": "Review, improve and test your Venditi.AI sales agents, follow up with waiting customers, keep business information current, and add Venditi to your website or your own system."
+    }
+  ]
+}

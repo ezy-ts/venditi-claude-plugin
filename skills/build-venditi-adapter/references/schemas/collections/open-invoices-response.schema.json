@@ -1,0 +1,72 @@
+{
+  "$defs": {
+    "Invoice": {
+      "additionalProperties": false,
+      "properties": {
+        "balance": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "customer_id": {
+          "type": "string"
+        },
+        "due_date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "partially_paid",
+            "paid",
+            "void"
+          ],
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "balance",
+        "currency",
+        "customer_id",
+        "id",
+        "issue_date",
+        "number",
+        "state",
+        "total"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/open-invoices-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "invoices": {
+      "items": {
+        "$ref": "#/$defs/Invoice"
+      },
+      "type": "array"
+    },
+    "truncated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "invoices"
+  ],
+  "title": "OpenInvoicesResponse",
+  "type": "object"
+}

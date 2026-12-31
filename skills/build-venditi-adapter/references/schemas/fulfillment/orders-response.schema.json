@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "FulfillmentOrderSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "customer_id": {
+          "type": "string"
+        },
+        "expected_delivery": {
+          "type": "string"
+        },
+        "order": {
+          "$ref": "#/$defs/OrderRef"
+        },
+        "order_date": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "confirmed",
+            "in_preparation",
+            "partially_shipped",
+            "shipped",
+            "in_transit",
+            "out_for_delivery",
+            "delivered",
+            "delivery_exception",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "currency",
+        "customer_id",
+        "order",
+        "order_date",
+        "status",
+        "total"
+      ],
+      "type": "object"
+    },
+    "OrderRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "number"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/orders-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "orders": {
+      "items": {
+        "$ref": "#/$defs/FulfillmentOrderSummary"
+      },
+      "type": "array"
+    },
+    "truncated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "orders"
+  ],
+  "title": "OrdersResponse",
+  "type": "object"
+}

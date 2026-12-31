@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "Refund": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/cancel-order-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cancelled_at": {
+      "type": "string"
+    },
+    "refund": {
+      "$ref": "#/$defs/Refund"
+    }
+  },
+  "required": [
+    "cancelled_at"
+  ],
+  "title": "CancelOrderResponse",
+  "type": "object"
+}

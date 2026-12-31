@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "CustomerMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "matched_via": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "matched_via",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/identify-customer-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customers": {
+      "items": {
+        "$ref": "#/$defs/CustomerMatch"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "customers"
+  ],
+  "title": "IdentifyCustomerResponse",
+  "type": "object"
+}

@@ -1,0 +1,19 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/membership/complete-onboarding-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "completed_at": {
+      "type": "string"
+    },
+    "customer_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "completed_at",
+    "customer_id"
+  ],
+  "title": "CompleteOnboardingResponse",
+  "type": "object"
+}

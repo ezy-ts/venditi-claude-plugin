@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "ReturnItem": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "item_ref": {
+          "type": "string"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        }
+      },
+      "required": [
+        "item_ref",
+        "quantity"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/return-request-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ReturnItem"
+      },
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_id",
+    "items",
+    "order_id",
+    "reason"
+  ],
+  "title": "ReturnRequestRequest",
+  "type": "object"
+}

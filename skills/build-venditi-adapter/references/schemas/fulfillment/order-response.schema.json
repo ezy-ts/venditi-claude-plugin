@@ -1,0 +1,270 @@
+{
+  "$defs": {
+    "Address": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "line1": {
+          "type": "string"
+        },
+        "line2": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "line1"
+      ],
+      "type": "object"
+    },
+    "FulfillmentOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_actions": {
+          "items": {
+            "enum": [
+              "change_delivery_date",
+              "change_address",
+              "cancel",
+              "return"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cancel_refund": {
+          "$ref": "#/$defs/Refund"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "customer_id": {
+          "type": "string"
+        },
+        "expected_delivery": {
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/OrderLine"
+          },
+          "type": "array"
+        },
+        "order": {
+          "$ref": "#/$defs/OrderRef"
+        },
+        "order_date": {
+          "type": "string"
+        },
+        "order_status_url": {
+          "type": "string"
+        },
+        "shipments": {
+          "items": {
+            "$ref": "#/$defs/Shipment"
+          },
+          "type": "array"
+        },
+        "shipping_address": {
+          "$ref": "#/$defs/Address"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "confirmed",
+            "in_preparation",
+            "partially_shipped",
+            "shipped",
+            "in_transit",
+            "out_for_delivery",
+            "delivered",
+            "delivery_exception",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "allowed_actions",
+        "currency",
+        "customer_id",
+        "order",
+        "order_date",
+        "status",
+        "total"
+      ],
+      "type": "object"
+    },
+    "OrderLine": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "line_id": {
+          "type": "string"
+        },
+        "open": {
+          "type": "number"
+        },
+        "ordered": {
+          "type": "number"
+        },
+        "shipped": {
+          "type": "number"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "line_id",
+        "open",
+        "ordered",
+        "shipped"
+      ],
+      "type": "object"
+    },
+    "OrderRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "number"
+      ],
+      "type": "object"
+    },
+    "Refund": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "Shipment": {
+      "additionalProperties": false,
+      "properties": {
+        "carrier": {
+          "type": "string"
+        },
+        "delivered_at": {
+          "type": "string"
+        },
+        "estimated_delivery": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/ShipmentLine"
+          },
+          "type": "array"
+        },
+        "number": {
+          "type": "string"
+        },
+        "shipped_on": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "confirmed",
+            "in_preparation",
+            "partially_shipped",
+            "shipped",
+            "in_transit",
+            "out_for_delivery",
+            "delivered",
+            "delivery_exception",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "tracking_number": {
+          "type": "string"
+        },
+        "tracking_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "type": "object"
+    },
+    "ShipmentLine": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "line_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        }
+      },
+      "required": [
+        "description",
+        "line_id",
+        "quantity"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/order-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "order": {
+      "$ref": "#/$defs/FulfillmentOrder"
+    }
+  },
+  "required": [
+    "order"
+  ],
+  "title": "OrderResponse",
+  "type": "object"
+}

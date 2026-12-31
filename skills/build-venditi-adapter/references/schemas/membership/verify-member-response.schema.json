@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "MemberSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "pending",
+            "expired",
+            "suspended",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "valid_until": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "group",
+        "name",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/verify-member-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "member": {
+      "$ref": "#/$defs/MemberSummary"
+    }
+  },
+  "required": [
+    "customer_id",
+    "member"
+  ],
+  "title": "VerifyMemberResponse",
+  "type": "object"
+}

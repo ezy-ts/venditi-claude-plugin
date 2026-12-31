@@ -1,0 +1,163 @@
+{
+  "$defs": {
+    "CoveredPerson": {
+      "additionalProperties": false,
+      "properties": {
+        "activates_on": {
+          "type": "string"
+        },
+        "covered_until": {
+          "type": "string"
+        },
+        "holder": {
+          "type": "boolean"
+        },
+        "member_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "relationship": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "holder",
+        "name",
+        "status"
+      ],
+      "type": "object"
+    },
+    "FamilyInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "current": {
+          "type": "integer"
+        },
+        "max_additional": {
+          "type": "integer"
+        },
+        "member_fields": {
+          "items": {
+            "$ref": "#/$defs/FieldDefinition"
+          },
+          "type": "array"
+        },
+        "remaining": {
+          "type": "integer"
+        },
+        "rules": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "allowed",
+        "current",
+        "max_additional",
+        "remaining"
+      ],
+      "type": "object"
+    },
+    "FieldDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "min_age": {
+          "type": "integer"
+        },
+        "none_allowed": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/FieldOption"
+          },
+          "type": "array"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "long_text",
+            "enum",
+            "date",
+            "boolean",
+            "email",
+            "country"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "required",
+        "type"
+      ],
+      "type": "object"
+    },
+    "FieldOption": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/members-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "family": {
+      "$ref": "#/$defs/FamilyInfo"
+    },
+    "members": {
+      "items": {
+        "$ref": "#/$defs/CoveredPerson"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "customer_id",
+    "family",
+    "members"
+  ],
+  "title": "MembersResponse",
+  "type": "object"
+}

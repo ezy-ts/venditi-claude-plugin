@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "NoticesErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "unknown_kind",
+            "invalid_window",
+            "invalid_cursor",
+            "invalid_request",
+            "unsupported_anchor_type",
+            "invalid_declaration",
+            "invalid_notice",
+            "not_authorized",
+            "backend_error"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/notices/error-envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "$ref": "#/$defs/NoticesErrorBody"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "NoticesErrorEnvelope",
+  "type": "object"
+}

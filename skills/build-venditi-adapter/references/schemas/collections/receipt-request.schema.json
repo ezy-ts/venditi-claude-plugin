@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "ReceiptAllocation": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "invoice_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "invoice_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/receipt-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allocations": {
+      "items": {
+        "$ref": "#/$defs/ReceiptAllocation"
+      },
+      "type": "array"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "approved_by": {
+      "enum": [
+        "staff",
+        "auto"
+      ],
+      "type": "string"
+    },
+    "bank_or_wallet": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "evidence_url": {
+      "type": "string"
+    },
+    "memo": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "bank_transfer",
+        "deposit",
+        "wallet"
+      ],
+      "type": "string"
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "payer_reference": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "allocations",
+    "amount",
+    "approved_by",
+    "currency",
+    "customer_id",
+    "method",
+    "paid_at",
+    "reference"
+  ],
+  "title": "ReceiptRequest",
+  "type": "object"
+}

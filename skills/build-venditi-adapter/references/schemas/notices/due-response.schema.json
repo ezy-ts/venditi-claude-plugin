@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "Customer": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "description": "E.164; the adapter applies its country defaults and leaves out items without a usable phone",
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phone",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "Notice": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_date": {
+          "description": "YYYY-MM-DD in the business calendar; required for scheduled kinds",
+          "type": "string"
+        },
+        "customer": {
+          "$ref": "#/$defs/Customer"
+        },
+        "kind": {
+          "description": "a declared kind: a scheduled kind in a due page, an event kind in an event notice",
+          "type": "string"
+        },
+        "notice_key": {
+          "description": "stable for the same occurrence; changes when the anchor date changes (e.g. after a renewal)",
+          "type": "string"
+        },
+        "subject_ref": {
+          "type": "string"
+        },
+        "variables": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "values by declared variable key; on check they replace the scanned values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "customer",
+        "kind",
+        "notice_key",
+        "subject_ref"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/notices/due-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Notice"
+      },
+      "type": "array"
+    },
+    "next_cursor": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "ListDueNoticesResponse",
+  "type": "object"
+}

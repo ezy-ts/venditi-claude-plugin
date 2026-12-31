@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "Price": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year",
+            "cycle",
+            "once"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "Subscription": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_renew": {
+          "type": "boolean"
+        },
+        "covered_people": {
+          "type": "integer"
+        },
+        "covered_until": {
+          "type": "string"
+        },
+        "grace_until": {
+          "type": "string"
+        },
+        "max_covered_people": {
+          "type": "integer"
+        },
+        "plan": {
+          "type": "string"
+        },
+        "plan_type": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/$defs/Price"
+        },
+        "starts_on": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "grace",
+            "expired",
+            "suspended",
+            "pending",
+            "cancelled"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/subscription-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "subscription": {
+      "$ref": "#/$defs/Subscription"
+    }
+  },
+  "required": [
+    "customer_id",
+    "subscription"
+  ],
+  "title": "SubscriptionResponse",
+  "type": "object"
+}

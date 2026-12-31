@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "CollectionsErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "needs_identity",
+            "not_confirmed",
+            "not_authorized",
+            "not_implemented",
+            "backend_error",
+            "handoff_required",
+            "invoice_not_found",
+            "invoice_already_paid",
+            "amount_exceeds_balance",
+            "promise_date_out_of_range",
+            "promise_already_active",
+            "payment_method_unavailable",
+            "document_unavailable",
+            "payment_pending_existing",
+            "payment_ambiguous",
+            "invoice_not_allocatable",
+            "receipt_not_configured",
+            "auto_not_allowed",
+            "receipt_pending_post"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/error-envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "$ref": "#/$defs/CollectionsErrorBody"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "CollectionsErrorEnvelope",
+  "type": "object"
+}

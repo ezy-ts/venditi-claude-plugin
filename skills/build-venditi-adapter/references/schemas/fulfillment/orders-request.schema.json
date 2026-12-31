@@ -1,0 +1,21 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/orders-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "open_only": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "customer_id"
+  ],
+  "title": "OrdersRequest",
+  "type": "object"
+}

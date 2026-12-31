@@ -1,0 +1,23 @@
+{
+  "name": "venditi",
+  "version": "1.0.2",
+  "description": "Review, improve and test your Venditi.AI sales agents, follow up with waiting customers, keep business information current, and add Venditi to your website or your own system.",
+  "author": {
+    "name": "EZY Technology Solutions",
+    "email": "support@venditi.ai",
+    "url": "https://www.venditi.ai/en"
+  },
+  "homepage": "https://www.venditi.ai/en/claude",
+  "repository": "https://github.com/ezy-ts/venditi-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ai agents",
+    "customer conversations",
+    "whatsapp",
+    "handoff",
+    "sales",
+    "knowledge base",
+    "web chat"
+  ],
+  "privacyPolicyUrl": "https://www.venditi.ai/en/privacy"
+}

@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "CartLine": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "list_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "on_sale": {
+          "type": "boolean"
+        },
+        "price_list": {
+          "$ref": "#/$defs/LinePriceList"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        },
+        "reference_price": {
+          "type": "number"
+        },
+        "unit_price": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "quantity"
+      ],
+      "type": "object"
+    },
+    "LinePriceList": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "min_quantity": {
+          "type": "number"
+        },
+        "missing_quantity": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "standard_price": {
+          "type": "number"
+        },
+        "verification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "applied",
+        "id",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/price-cart-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/CartLine"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "lines"
+  ],
+  "title": "PriceCartRequest",
+  "type": "object"
+}

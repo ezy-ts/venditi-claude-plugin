@@ -1,0 +1,22 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/backorder-eta-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_id",
+    "order_id"
+  ],
+  "title": "BackorderETARequest",
+  "type": "object"
+}

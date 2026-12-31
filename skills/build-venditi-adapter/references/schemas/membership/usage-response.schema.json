@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "UsageItem": {
+      "additionalProperties": false,
+      "properties": {
+        "benefit": {
+          "type": "string"
+        },
+        "extra_available": {
+          "type": "integer"
+        },
+        "last_used_on": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "period": {
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year",
+            "cycle",
+            "once"
+          ],
+          "type": "string"
+        },
+        "period_end": {
+          "type": "string"
+        },
+        "period_start": {
+          "type": "string"
+        },
+        "person": {
+          "type": "string"
+        },
+        "remaining": {
+          "type": "integer"
+        },
+        "unlimited": {
+          "type": "boolean"
+        },
+        "used": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "benefit",
+        "used"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/usage-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "usage": {
+      "items": {
+        "$ref": "#/$defs/UsageItem"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "customer_id",
+    "usage"
+  ],
+  "title": "UsageResponse",
+  "type": "object"
+}

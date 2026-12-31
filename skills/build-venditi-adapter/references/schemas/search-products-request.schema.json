@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "AttributeFilter": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "in",
+            "gte",
+            "lte",
+            "between",
+            "contains"
+          ],
+          "type": "string"
+        },
+        "value": {}
+      },
+      "required": [
+        "attribute",
+        "op",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/search-products-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "filters": {
+      "items": {
+        "$ref": "#/$defs/AttributeFilter"
+      },
+      "type": "array"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "query": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "SearchProductsRequest",
+  "type": "object"
+}

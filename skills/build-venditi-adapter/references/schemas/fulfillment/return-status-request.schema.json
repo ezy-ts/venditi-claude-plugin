@@ -1,0 +1,18 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/return-status-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "return_refs": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "return_refs"
+  ],
+  "title": "ReturnStatusRequest",
+  "type": "object"
+}

@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "Benefit": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "included": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "per_person": {
+          "type": "boolean"
+        },
+        "period": {
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year",
+            "cycle",
+            "once"
+          ],
+          "type": "string"
+        },
+        "unlimited": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/benefits-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "benefits": {
+      "items": {
+        "$ref": "#/$defs/Benefit"
+      },
+      "type": "array"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "benefits",
+    "customer_id"
+  ],
+  "title": "BenefitsResponse",
+  "type": "object"
+}

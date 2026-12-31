@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "FulfillmentErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "needs_identity",
+            "not_confirmed",
+            "not_authorized",
+            "not_implemented",
+            "backend_error",
+            "handoff_required",
+            "order_not_found",
+            "order_already_shipped",
+            "change_not_allowed",
+            "address_not_owned",
+            "date_out_of_range",
+            "cancel_not_allowed",
+            "nothing_returnable",
+            "item_not_found",
+            "return_window_closed",
+            "eta_unknown",
+            "action_ambiguous"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/fulfillment/error-envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "$ref": "#/$defs/FulfillmentErrorBody"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "FulfillmentErrorEnvelope",
+  "type": "object"
+}

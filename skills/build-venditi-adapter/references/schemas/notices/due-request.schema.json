@@ -1,0 +1,35 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/notices/due-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cursor": {
+      "description": "next_cursor of the previous page of the same request",
+      "type": "string"
+    },
+    "from": {
+      "description": "inclusive YYYY-MM-DD bounds on anchor_date",
+      "type": "string"
+    },
+    "kinds": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "to": {
+      "description": "inclusive YYYY-MM-DD bounds on anchor_date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "from",
+    "kinds",
+    "to"
+  ],
+  "title": "ListDueNoticesRequest",
+  "type": "object"
+}

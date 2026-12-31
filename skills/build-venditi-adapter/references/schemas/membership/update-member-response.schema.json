@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "CoveredPerson": {
+      "additionalProperties": false,
+      "properties": {
+        "activates_on": {
+          "type": "string"
+        },
+        "covered_until": {
+          "type": "string"
+        },
+        "holder": {
+          "type": "boolean"
+        },
+        "member_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "relationship": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "holder",
+        "name",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/membership/update-member-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "answers": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "member": {
+      "$ref": "#/$defs/CoveredPerson"
+    },
+    "none": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "answers",
+    "customer_id",
+    "member"
+  ],
+  "title": "UpdateMemberResponse",
+  "type": "object"
+}

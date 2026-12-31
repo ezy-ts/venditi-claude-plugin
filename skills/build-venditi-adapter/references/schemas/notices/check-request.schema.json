@@ -1,0 +1,18 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/notices/check-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "notice_keys": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "notice_keys"
+  ],
+  "title": "CheckNoticesRequest",
+  "type": "object"
+}

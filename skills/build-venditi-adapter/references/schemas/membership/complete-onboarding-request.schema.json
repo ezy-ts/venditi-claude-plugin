@@ -1,0 +1,27 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/membership/complete-onboarding-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "channel": {
+      "type": "string"
+    },
+    "conversation_ref": {
+      "type": "string"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "terms_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel",
+    "conversation_ref",
+    "customer_id",
+    "terms_id"
+  ],
+  "title": "CompleteOnboardingRequest",
+  "type": "object"
+}

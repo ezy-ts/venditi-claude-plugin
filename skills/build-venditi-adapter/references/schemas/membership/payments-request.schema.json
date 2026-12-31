@@ -1,0 +1,19 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/membership/payments-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "customer_id",
+    "limit"
+  ],
+  "title": "PaymentsRequest",
+  "type": "object"
+}

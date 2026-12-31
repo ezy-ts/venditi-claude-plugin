@@ -1,0 +1,477 @@
+{
+  "$defs": {
+    "AppointmentCheckout": {
+      "additionalProperties": false,
+      "properties": {
+        "appointment_id": {
+          "type": "string"
+        },
+        "attendee_name_on_file": {
+          "type": "boolean"
+        },
+        "ends_at": {
+          "type": "string"
+        },
+        "payment": {
+          "$ref": "#/$defs/AppointmentPayment"
+        },
+        "product_id": {
+          "type": "string"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "appointment_id",
+        "ends_at",
+        "product_id",
+        "starts_at",
+        "status"
+      ],
+      "type": "object"
+    },
+    "AppointmentConfirmation": {
+      "additionalProperties": false,
+      "properties": {
+        "ends_at": {
+          "type": "string"
+        },
+        "hold_expires_at": {
+          "type": "string"
+        },
+        "payment": {
+          "$ref": "#/$defs/AppointmentConfirmationPayment"
+        },
+        "product_id": {
+          "type": "string"
+        },
+        "product_name": {
+          "type": "string"
+        },
+        "starts_at": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "string"
+        },
+        "variant_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ends_at",
+        "product_id",
+        "product_name",
+        "starts_at"
+      ],
+      "type": "object"
+    },
+    "AppointmentConfirmationPayment": {
+      "additionalProperties": false,
+      "properties": {
+        "also_plan": {
+          "type": "boolean"
+        },
+        "credits_available": {
+          "type": "integer"
+        },
+        "hold_minutes": {
+          "type": "integer"
+        },
+        "method": {
+          "type": "string"
+        },
+        "plan_name": {
+          "type": "string"
+        },
+        "unlimited": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "type": "object"
+    },
+    "AppointmentPayment": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "string"
+        },
+        "credits_remaining": {
+          "type": "integer"
+        },
+        "credits_used": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "pay_by": {
+          "type": "string"
+        },
+        "payment_url": {
+          "type": "string"
+        },
+        "plan_name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "unlimited": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "type": "object"
+    },
+    "Cart": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/CartLine"
+          },
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "tax_status": {
+          "type": "string"
+        },
+        "tax_total": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "type": "object"
+    },
+    "CartLine": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "list_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "on_sale": {
+          "type": "boolean"
+        },
+        "price_list": {
+          "$ref": "#/$defs/LinePriceList"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        },
+        "reference_price": {
+          "type": "number"
+        },
+        "unit_price": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "quantity"
+      ],
+      "type": "object"
+    },
+    "CheckoutPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "cart": {
+          "$ref": "#/$defs/Cart"
+        }
+      },
+      "required": [
+        "cart"
+      ],
+      "type": "object"
+    },
+    "CheckoutResult": {
+      "additionalProperties": false,
+      "properties": {
+        "appointment": {
+          "$ref": "#/$defs/AppointmentCheckout"
+        },
+        "internal_order": {
+          "$ref": "#/$defs/InternalOrderCheckout"
+        },
+        "kind": {
+          "description": "discriminator for a COMPLETED checkout; v1 adapters return \"internal_order\" and set internal_order.document_number",
+          "enum": [
+            "order",
+            "checkout_link",
+            "internal_order",
+            "appointment",
+            "preview"
+          ],
+          "type": "string"
+        },
+        "link": {
+          "$ref": "#/$defs/LinkCheckout"
+        },
+        "order": {
+          "$ref": "#/$defs/OrderCheckout"
+        },
+        "preview": {
+          "$ref": "#/$defs/CheckoutPreview"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "EngagementOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "disposition",
+        "stage"
+      ],
+      "type": "object"
+    },
+    "FollowUp": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "description": "phone | email | chat | any",
+          "type": "string"
+        },
+        "due": {
+          "description": "RFC3339",
+          "type": "string"
+        },
+        "kind": {
+          "description": "task | activity | assignment_rule | alert",
+          "type": "string"
+        },
+        "owner_assigned": {
+          "type": "boolean"
+        },
+        "reference": {
+          "description": "the follow-up's external id, audit only",
+          "type": "string"
+        },
+        "scheduled": {
+          "description": "true only when a person or system WILL act on the written record (a task, activity, assignment rule or alert); absent follow_up counts as false",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scheduled"
+      ],
+      "type": "object"
+    },
+    "InternalOrderCheckout": {
+      "additionalProperties": false,
+      "properties": {
+        "document_number": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_number",
+        "status"
+      ],
+      "type": "object"
+    },
+    "LinePriceList": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "min_quantity": {
+          "type": "number"
+        },
+        "missing_quantity": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "standard_price": {
+          "type": "number"
+        },
+        "verification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "applied",
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkCheckout": {
+      "additionalProperties": false,
+      "properties": {
+        "checkout_id": {
+          "type": "string"
+        },
+        "checkout_url": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tax_total": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "checkout_url",
+        "status"
+      ],
+      "type": "object"
+    },
+    "OrderCheckout": {
+      "additionalProperties": false,
+      "properties": {
+        "checkout_id": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "document_number": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tax_total": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "document_number",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/checkout-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "appointment_confirmation": {
+      "$ref": "#/$defs/AppointmentConfirmation"
+    },
+    "engagement_outcome": {
+      "$ref": "#/$defs/EngagementOutcome"
+    },
+    "follow_up": {
+      "$ref": "#/$defs/FollowUp"
+    },
+    "message": {
+      "type": "string"
+    },
+    "missing_details": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "outcome": {
+      "description": "machine-readable reason when success is false; empty string on success",
+      "enum": [
+        "",
+        "needs_identity",
+        "cart_empty",
+        "item_not_found",
+        "out_of_stock",
+        "price_unavailable",
+        "price_below_minimum",
+        "not_eligible",
+        "not_confirmed",
+        "slot_unavailable",
+        "appointment_not_found",
+        "not_authorized",
+        "handoff_required",
+        "backend_error",
+        "catalog_disabled",
+        "not_implemented"
+      ],
+      "type": "string"
+    },
+    "preview_proof": {
+      "type": "string"
+    },
+    "result": {
+      "$ref": "#/$defs/CheckoutResult"
+    },
+    "success": {
+      "description": "true when the operation completed as intended; check this before reading any other field",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "success"
+  ],
+  "title": "CheckoutResponse",
+  "type": "object"
+}

@@ -1,0 +1,36 @@
+{
+  "$defs": {
+    "PaymentOption": {
+      "additionalProperties": false,
+      "properties": {
+        "instructions": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "payment kind: bank_transfer (instructions repeated verbatim) or payment_link",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/collections/payment-options-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "options": {
+      "items": {
+        "$ref": "#/$defs/PaymentOption"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "options"
+  ],
+  "title": "PaymentOptionsResponse",
+  "type": "object"
+}

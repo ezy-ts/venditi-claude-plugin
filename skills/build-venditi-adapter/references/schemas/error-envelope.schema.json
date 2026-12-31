@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "ErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "",
+            "needs_identity",
+            "cart_empty",
+            "item_not_found",
+            "out_of_stock",
+            "price_unavailable",
+            "price_below_minimum",
+            "not_eligible",
+            "not_confirmed",
+            "slot_unavailable",
+            "appointment_not_found",
+            "not_authorized",
+            "handoff_required",
+            "backend_error",
+            "catalog_disabled",
+            "not_implemented"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/error-envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "$ref": "#/$defs/ErrorBody"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "title": "ErrorEnvelope",
+  "type": "object"
+}

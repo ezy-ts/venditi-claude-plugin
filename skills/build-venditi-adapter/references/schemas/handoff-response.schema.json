@@ -1,0 +1,44 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/handoff-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "handoff_id": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "outcome": {
+      "description": "machine-readable reason when success is false; empty string on success",
+      "enum": [
+        "",
+        "needs_identity",
+        "cart_empty",
+        "item_not_found",
+        "out_of_stock",
+        "price_unavailable",
+        "price_below_minimum",
+        "not_eligible",
+        "not_confirmed",
+        "slot_unavailable",
+        "appointment_not_found",
+        "not_authorized",
+        "handoff_required",
+        "backend_error",
+        "catalog_disabled",
+        "not_implemented"
+      ],
+      "type": "string"
+    },
+    "success": {
+      "description": "true when the operation completed as intended; check this before reading any other field",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "success"
+  ],
+  "title": "HandoffResponse",
+  "type": "object"
+}

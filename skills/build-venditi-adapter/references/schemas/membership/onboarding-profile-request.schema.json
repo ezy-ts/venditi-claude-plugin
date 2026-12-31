@@ -1,0 +1,32 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/membership/onboarding-profile-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "answers": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "none": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "answers",
+    "customer_id",
+    "dry_run"
+  ],
+  "title": "OnboardingProfileRequest",
+  "type": "object"
+}

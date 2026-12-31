@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "notice_key": {
+          "type": "string"
+        },
+        "status": {
+          "description": "due (send), resolved (never send again) or unknown (treated as resolved)",
+          "enum": [
+            "due",
+            "resolved",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "variables": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "values by declared variable key; on check they replace the scanned values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "notice_key",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/notices/check-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "results": {
+      "items": {
+        "$ref": "#/$defs/CheckResult"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "results"
+  ],
+  "title": "CheckNoticesResponse",
+  "type": "object"
+}

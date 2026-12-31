@@ -1,0 +1,18 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/check-inventory-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "location_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_id"
+  ],
+  "title": "CheckInventoryRequest",
+  "type": "object"
+}

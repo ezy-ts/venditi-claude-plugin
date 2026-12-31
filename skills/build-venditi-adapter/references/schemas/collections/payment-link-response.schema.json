@@ -1,0 +1,30 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/collections/payment-link-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "payment_ref": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "amount",
+    "currency",
+    "payment_ref",
+    "url"
+  ],
+  "title": "PaymentLinkResponse",
+  "type": "object"
+}

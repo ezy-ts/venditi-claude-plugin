@@ -1,0 +1,18 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/handoff-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reason"
+  ],
+  "title": "HandoffRequest",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "venditi": {
+      "type": "http",
+      "url": "https://login.venditi.ai/mcp"
+    }
+  }
+}

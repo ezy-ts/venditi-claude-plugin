@@ -1,0 +1,19 @@
+{
+  "$id": "https://venditi.ai/contracts/tools/external/collections/invoice-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string"
+    },
+    "invoice": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_id",
+    "invoice"
+  ],
+  "title": "InvoiceRequest",
+  "type": "object"
+}

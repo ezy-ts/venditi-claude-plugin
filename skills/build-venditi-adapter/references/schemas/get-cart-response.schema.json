@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "Cart": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/CartLine"
+          },
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "tax_status": {
+          "type": "string"
+        },
+        "tax_total": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "type": "object"
+    },
+    "CartLine": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "list_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "on_sale": {
+          "type": "boolean"
+        },
+        "price_list": {
+          "$ref": "#/$defs/LinePriceList"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        },
+        "reference_price": {
+          "type": "number"
+        },
+        "unit_price": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "quantity"
+      ],
+      "type": "object"
+    },
+    "LinePriceList": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "min_quantity": {
+          "type": "number"
+        },
+        "missing_quantity": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "standard_price": {
+          "type": "number"
+        },
+        "verification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "applied",
+        "id",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/get-cart-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cart": {
+      "$ref": "#/$defs/Cart"
+    },
+    "message": {
+      "type": "string"
+    },
+    "outcome": {
+      "description": "machine-readable reason when success is false; empty string on success",
+      "enum": [
+        "",
+        "needs_identity",
+        "cart_empty",
+        "item_not_found",
+        "out_of_stock",
+        "price_unavailable",
+        "price_below_minimum",
+        "not_eligible",
+        "not_confirmed",
+        "slot_unavailable",
+        "appointment_not_found",
+        "not_authorized",
+        "handoff_required",
+        "backend_error",
+        "catalog_disabled",
+        "not_implemented"
+      ],
+      "type": "string"
+    },
+    "success": {
+      "description": "true when the operation completed as intended; check this before reading any other field",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "success"
+  ],
+  "title": "GetCartResponse",
+  "type": "object"
+}

@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "AppointmentSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "slot_id"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/checkout-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "appointment": {
+      "$ref": "#/$defs/AppointmentSelection"
+    },
+    "confirm": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "update_open_order": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "confirm"
+  ],
+  "title": "CheckoutRequest",
+  "type": "object"
+}

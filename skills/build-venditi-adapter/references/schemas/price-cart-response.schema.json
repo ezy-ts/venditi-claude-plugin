@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "LineDiscount": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_off": {
+          "type": "number"
+        },
+        "code": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount_off",
+        "title"
+      ],
+      "type": "object"
+    },
+    "PricedLine": {
+      "additionalProperties": false,
+      "properties": {
+        "discounts": {
+          "items": {
+            "$ref": "#/$defs/LineDiscount"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "line_total": {
+          "type": "number"
+        },
+        "min_price": {
+          "type": "number"
+        },
+        "on_sale": {
+          "type": "boolean"
+        },
+        "priced": {
+          "type": "boolean"
+        },
+        "quantity": {
+          "description": "number of units; must be > 0",
+          "type": "number"
+        },
+        "reference_price": {
+          "type": "number"
+        },
+        "unit_price": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "priced",
+        "quantity",
+        "unit_price"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://venditi.ai/contracts/tools/external/price-cart-response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "all_priced": {
+      "type": "boolean"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/PricedLine"
+      },
+      "type": "array"
+    },
+    "message": {
+      "type": "string"
+    },
+    "outcome": {
+      "description": "machine-readable reason when success is false; empty string on success",
+      "enum": [
+        "",
+        "needs_identity",
+        "cart_empty",
+        "item_not_found",
+        "out_of_stock",
+        "price_unavailable",
+        "price_below_minimum",
+        "not_eligible",
+        "not_confirmed",
+        "slot_unavailable",
+        "appointment_not_found",
+        "not_authorized",
+        "handoff_required",
+        "backend_error",
+        "catalog_disabled",
+        "not_implemented"
+      ],
+      "type": "string"
+    },
+    "success": {
+      "description": "true when the operation completed as intended; check this before reading any other field",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "all_priced",
+    "currency",
+    "lines",
+    "success"
+  ],
+  "title": "PriceCartResponse",
+  "type": "object"
+}
