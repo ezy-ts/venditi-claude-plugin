@@ -1,6 +1,7 @@
 {
   "name": "venditi",
-  "version": "1.0.3",
+  "displayName": "Venditi.AI",
+  "version": "1.0.4",
   "description": "Review, improve and test your Venditi.AI sales agents, follow up with waiting customers, keep business information current, and add Venditi to your website or your own system.",
   "author": {
     "name": "EZY Technology Solutions",
@@ -19,5 +20,9 @@
     "knowledge base",
     "web chat"
   ],
-  "privacyPolicyUrl": "https://www.venditi.ai/en/privacy"
+  "privacyPolicyUrl": "https://www.venditi.ai/en/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.venditi.ai/en/claude",
+  "supportUrl": "https://www.venditi.ai/en/contact",
+  "termsOfServiceUrl": "https://www.venditi.ai/en/terms"
 }
